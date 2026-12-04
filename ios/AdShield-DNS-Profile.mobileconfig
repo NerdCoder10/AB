@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  AdShield Lite for iPhone/iPad: no app, no Apple Developer account needed.
+  Sets the system DNS to AdGuard's public ad-blocking DNS over HTTPS.
+  It blocks ads in all apps, but with AdGuard's server-side list instead of
+  AdShield's own on-device list, and without the log or custom rules.
+  Install: open this file on the device (AirDrop, Files, or Safari), then
+  Settings > General > VPN & Device Management > install the profile.
+-->
+<plist version="1.0">
+<dict>
+    <key>PayloadContent</key>
+    <array>
+        <dict>
+            <key>DNSSettings</key>
+            <dict>
+                <key>DNSProtocol</key>
+                <string>HTTPS</string>
+                <key>ServerURL</key>
+                <string>https://dns.adguard-dns.com/dns-query</string>
+                <key>ServerAddresses</key>
+                <array>
+                    <string>94.140.14.14</string>
+                    <string>94.140.15.15</string>
+                    <string>2a10:50c0::ad1:ff</string>
+                    <string>2a10:50c0::ad2:ff</string>
+                </array>
+            </dict>
+            <key>PayloadDisplayName</key>
+            <string>Ad-blocking DNS (AdGuard DNS)</string>
+            <key>PayloadIdentifier</key>
+            <string>com.adshield.dnsprofile.dns</string>
+            <key>PayloadType</key>
+            <string>com.apple.dnsSettings.managed</string>
+            <key>PayloadUUID</key>
+            <string>6F1C3B52-9C4E-4E0B-9C1A-3D2A7E5B8F10</string>
+            <key>PayloadVersion</key>
+            <integer>1</integer>
+        </dict>
+    </array>
+    <key>PayloadDescription</key>
+    <string>Blocks ads in games and apps by using an ad-blocking DNS server. Remove it any time in Settings.</string>
+    <key>PayloadDisplayName</key>
+    <string>AdShield Lite</string>
+    <key>PayloadIdentifier</key>
+    <string>com.adshield.dnsprofile</string>
+    <key>PayloadRemovalDisallowed</key>
+    <false/>
+    <key>PayloadType</key>
+    <string>Configuration</string>
+    <key>PayloadUUID</key>
+    <string>B2E8A0D4-5F7C-4C61-8E2B-1A9D3C6F7E21</string>
+    <key>PayloadVersion</key>
+    <integer>1</integer>
+</dict>
+</plist>

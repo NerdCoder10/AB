@@ -1,7 +1,9 @@
 # AdShield: an ad blocker for mobile games and streaming apps
 
-AdShield is an Android app that blocks ads in **every app on your phone**, including games
-and streaming/music apps. You don't need root.
+AdShield blocks ads in **every app on your phone or tablet**, including games and
+streaming/music apps. It runs on **Android** (this folder) and **iPhone/iPad** (the `ios/`
+folder). Both use the same blocklist and the same filtering method. You don't need root
+or a jailbreak.
 
 ## How it works
 
@@ -18,8 +20,9 @@ lookup is passed to a normal DNS server (Cloudflare by default).
 ## Features
 
 - **One-tap protection.** The status shows how many ads it blocked this session and in total.
-- **Choose which apps to filter.** Filter all apps, or only the games and streaming apps you
-  pick. AdShield finds installed games and video/music apps and selects them for you.
+- **Choose which apps to filter (Android only).** Filter all apps, or only the games and
+  streaming apps you pick. AdShield finds installed games and video/music apps and selects
+  them for you. iOS doesn't let apps do this, so on iPhone it always filters every app.
 - **Built-in list for games and streaming.** It covers about 150 ad and tracking domains used
   by mobile game ad SDKs and video ad servers. See `app/src/main/assets/blocklist.txt`.
 - **Extended lists (optional).** You can download the StevenBlack and AdAway community lists
@@ -27,7 +30,8 @@ lookup is passed to a normal DNS server (Cloudflare by default).
 - **Activity log.** See each lookup live, blocked in red and allowed in green. Tap a domain
   to always allow it (if something breaks) or always block it.
 - **Choice of DNS server.** Cloudflare, Google, Quad9 or AdGuard DNS.
-- **Turns itself back on** after a reboot. It also supports Android's *Always-on VPN* setting.
+- **Turns itself back on** after a reboot. On Android it also supports the *Always-on VPN*
+  setting; on iOS it uses *Connect On Demand*.
 
 ## What no DNS ad blocker can do
 
@@ -39,9 +43,9 @@ lookup is passed to a normal DNS server (Cloudflare by default).
   If a game needs one, turn AdShield off briefly or allow that domain from the activity log.
 - If **Private DNS** in Android settings is set to a specific provider, it bypasses AdShield.
   Set it to *Automatic* or *Off*.
-- Only one VPN can run at a time on Android.
+- Only one VPN can run at a time, on both Android and iOS.
 
-## Build
+## Android: build
 
 You need JDK 17 or newer and the Android SDK (API level 35).
 
@@ -61,6 +65,54 @@ Run the unit tests (DNS packet parsing and building, domain matching, blocklist 
 The release build is signed with the debug key so it installs as is. Set up your own signing
 key before you distribute it.
 
+## iPhone and iPad
+
+There are two ways to use AdShield on iOS.
+
+### Option A: the full AdShield app (needs a Mac and a paid Apple Developer account)
+
+The app works the same way as on Android: an on-device VPN that filters DNS lookups, with
+the same built-in list, activity log, custom rules, extended lists and DNS choice. iOS only
+allows apps to create a VPN if they're signed with a **paid Apple Developer Program**
+account ($99/year). A free Apple ID can't sign this kind of app.
+
+1. On a Mac with Xcode 15 or newer, install XcodeGen and generate the project:
+   ```bash
+   brew install xcodegen
+   ```
+   ```bash
+   cd ios && xcodegen
+   ```
+2. Open `ios/AdShield.xcodeproj`. For **both** targets (AdShield and PacketTunnel), go to
+   *Signing & Capabilities* and pick your team.
+3. If Xcode says the bundle ID is taken, change `com.adshield.app` to your own, for example
+   `com.yourname.adshield`. Change it in `project.yml` (both targets: the tunnel must be
+   `<app id>.PacketTunnel`), in the App Group `group.com.adshield.app` in `project.yml`,
+   and in `SharedConfig.appGroup` in `ios/AdShieldCore/Sources/AdShieldCore/SharedConfig.swift`.
+   Then run `xcodegen` again.
+4. Connect your iPhone and press Run. The first time you tap the shield, iOS asks you to
+   allow adding a VPN configuration.
+
+Requires iOS 16 or newer.
+
+### Option B: AdShield Lite (no app, no developer account)
+
+Open [`ios/AdShield-DNS-Profile.mobileconfig`](ios/AdShield-DNS-Profile.mobileconfig) on
+your iPhone or iPad (AirDrop it, or save it to Files and tap it). Then go to *Settings >
+General > VPN & Device Management*, install the profile, and turn it on under *Settings >
+General > VPN & Device Management > DNS*. It sends all DNS lookups to AdGuard's public
+ad-blocking DNS over HTTPS. This blocks ads in all apps, but it uses AdGuard's list instead
+of AdShield's, it has no activity log or custom rules, and AdGuard's servers see your
+lookups. To undo it, remove the profile.
+
+### Tests for the shared iOS code
+
+The DNS engine and the blocklist matching are a Swift package that also builds on Linux:
+
+```bash
+cd ios/AdShieldCore && swift test
+```
+
 ## Project layout
 
 ```
@@ -73,6 +125,14 @@ app/src/main/java/com/adshield/app/
   vpn/Stats.kt              counters and the recent-activity log
   vpn/BootReceiver.kt       turns protection back on after a reboot
   ui/                       main screen, app picker, activity log
+app/src/main/assets/blocklist.txt   the built-in list, shared by Android and iOS
+
+ios/
+  project.yml               XcodeGen spec (app + packet tunnel extension)
+  AdShieldCore/             Swift package: DNS packets, domain matching, list parsing, shared settings
+  PacketTunnel/             NEPacketTunnelProvider: the on-device DNS filter
+  AdShield/                 SwiftUI app: on/off, stats, filters, activity log, rules
+  AdShield-DNS-Profile.mobileconfig   the no-app option (AdShield Lite)
 ```
 
-Requires Android 8.0 (API 26) or newer.
+Android needs version 8.0 (API 26) or newer. iOS needs version 16 or newer.
