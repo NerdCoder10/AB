@@ -1,0 +1,197 @@
+# AdShield built-in blocklist
+# One domain per line. A domain also blocks all of its subdomains.
+# Focus: ad networks and ad SDKs used by mobile games and streaming apps.
+
+# ---------- Google (AdMob, Ad Manager, IMA video ads) ----------
+doubleclick.net
+googlesyndication.com
+googleadservices.com
+googletagservices.com
+adservice.google.com
+admob.com
+imasdk.googleapis.com
+pagead2.googlesyndication.com
+googleads.g.doubleclick.net
+app-measurement.com
+
+# ---------- Unity Ads ----------
+unityads.unity3d.com
+ads.prd.ie.internal.unity3d.com
+ads-brand-postback.unity3d.com
+ads-game-configuration.unity3d.com
+ads-privacy-api.prd.mz.internal.unity3d.com
+auction.unityads.unity3d.com
+config.unityads.unity3d.com
+webview.unityads.unity3d.com
+publisher-config.unityads.unity3d.com
+
+# ---------- AppLovin / MAX ----------
+applovin.com
+applvn.com
+applovin.net
+
+# ---------- ironSource / LevelPlay ----------
+supersonicads.com
+ironsrc.com
+ironsrc.mobi
+ironsrc.net
+ironsource.mobi
+ironbeast.io
+
+# ---------- Vungle / Liftoff ----------
+vungle.com
+liftoff.io
+liftoff-creatives.io
+
+# ---------- AdColony / Digital Turbine / Fyber ----------
+adcolony.com
+adcolony.net
+inner-active.mobi
+fyber.com
+fyberads.com
+
+# ---------- Chartboost ----------
+live.chartboost.com
+da.chartboost.com
+ssp-events.chartboost.com
+assets.chartboost.com
+api.chartboost.com
+
+# ---------- Meta Audience Network ----------
+an.facebook.com
+an.facebook.net
+
+# ---------- Mintegral ----------
+mintegral.com
+mintegral.net
+rayjump.com
+mtgglobals.com
+
+# ---------- Pangle (ByteDance) ----------
+pangle.io
+pangleglobal.com
+pglstatp-toutiao.com
+i18n-pglstatp.com
+pangolin-sdk-toutiao.com
+pangolin-sdk-toutiao-b.com
+
+# ---------- InMobi ----------
+w.inmobi.com
+inmobicdn.net
+inmobi.cn
+
+# ---------- Tapjoy ----------
+tapjoy.com
+tapjoyads.com
+
+# ---------- Other game ad networks & mediation ----------
+appodeal.com
+appodealx.com
+bidmachine.io
+startappservice.com
+startappexchange.com
+smaato.net
+pubnative.net
+ogury.io
+ogury.co
+presage.io
+hyprmx.com
+mopub.com
+yandexadexchange.net
+adfox.ru
+kidoz.net
+mobilefuse.com
+verve.com
+adsrvr.org
+inmobi.com
+mobfox.com
+adincube.com
+admost.com
+tappx.com
+yeahmobi.com
+avocarrot.com
+leadbolt.net
+airpush.com
+revmob.com
+heyzap.com
+adbuddiz.com
+adtoapp.com
+appnext.com
+appnext.hs.llnwd.net
+kiip.me
+supersonic.com
+tradplusad.com
+bigossp.com
+adsmoloco.com
+gameanalytics.com
+
+# ---------- Amazon ads ----------
+amazon-adsystem.com
+aax.amazon-adsystem.com
+
+# ---------- Video ad servers used by streaming apps ----------
+# FreeWheel (Paramount+, Peacock, Pluto TV, many TV apps)
+fwmrm.net
+freewheel.tv
+# SpotX / Magnite, SpringServe, Tremor, Innovid, Teads, Beachfront
+spotxchange.com
+spotx.tv
+springserve.com
+tremorhub.com
+innovid.com
+teads.tv
+bfmio.com
+# Tubi
+adrise.tv
+# Roku / Samsung TV Plus / LG
+ads.roku.com
+p.ads.roku.com
+samsungads.com
+ads.samsungads.com
+lgads.tv
+# Hulu (ad-supported tier)
+ads-e-darwin.hulustream.com
+ads-v-darwin.hulustream.com
+ads-a-darwin.hulustream.com
+ads.hulu.com
+# Spotify (free tier ad tracking)
+adeventtracker.spotify.com
+ads-fa.spotify.com
+pubads.g.doubleclick.net
+# Pandora / SiriusXM
+adserver.pandora.com
+# Generic video ad tech
+yieldmo.com
+undertone.com
+adform.net
+smartadserver.com
+rubiconproject.com
+pubmatic.com
+openx.net
+casalemedia.com
+contextweb.com
+indexww.com
+sharethrough.com
+triplelift.com
+33across.com
+criteo.com
+criteo.net
+taboola.com
+outbrain.com
+
+# ---------- Ad verification & measurement ----------
+moatads.com
+doubleverify.com
+adsafeprotected.com
+scorecardresearch.com
+imrworldwide.com
+
+# ---------- Attribution / ad tracking SDKs ----------
+appsflyer.com
+appsflyersdk.com
+adjust.com
+adjust.io
+kochava.com
+singular.net
+tenjin.com
+tenjin.io

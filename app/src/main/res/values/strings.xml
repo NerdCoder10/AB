@@ -1,0 +1,65 @@
+<resources>
+    <string name="app_name">AdShield</string>
+    <string name="turn_on">Turn on</string>
+    <string name="turn_off">Turn off</string>
+    <string name="status_on">Protection is ON</string>
+    <string name="status_off">Protection is OFF</string>
+    <string name="status_detail_all">Blocking ads in all apps</string>
+    <string name="status_detail_selected">Blocking ads in %d selected apps</string>
+    <string name="status_detail_off">Tap the shield to start blocking ads in games and streaming apps</string>
+    <string name="stat_session">Blocked now</string>
+    <string name="stat_lifetime">All time</string>
+    <string name="stat_rules">Ad domains</string>
+    <string name="section_apps">Which apps</string>
+    <string name="mode_all">All apps (recommended)</string>
+    <string name="mode_selected">Only the games and streaming apps I choose</string>
+    <string name="choose_apps">Choose games &amp; streaming apps</string>
+    <string name="section_filters">Filters</string>
+    <string name="extended_lists">Use extended community lists (StevenBlack, AdAway)</string>
+    <string name="lists_info">Built-in list of game and streaming ad networks is always on. Extended lists: %1$s</string>
+    <string name="lists_none">not downloaded yet</string>
+    <string name="lists_downloaded">%1$d downloaded, updated %2$s</string>
+    <string name="update_lists">Download / update extended lists</string>
+    <string name="updating_lists">Downloading…</string>
+    <string name="lists_updated">Updated %d lists</string>
+    <string name="lists_failed">Could not download lists. Check your connection.</string>
+    <string name="open_log">Activity log (see what was blocked)</string>
+    <string name="manage_rules">My allowed &amp; blocked domains</string>
+    <string name="dns_button">DNS server: %s</string>
+    <string name="choose_dns">Upstream DNS server</string>
+    <string name="select_some_apps">Choose at least one app first</string>
+    <string name="vpn_denied">AdShield needs the VPN permission to filter ads. Nothing leaves your phone except normal DNS lookups.</string>
+    <string name="limitations">How it works: AdShield runs a private on-device VPN that only looks at domain lookups. When a game or app asks for an ad server (AdMob, Unity Ads, AppLovin, ironSource, Vungle, IMA, FreeWheel…), it gets told the server does not exist, so the ad never loads.\n\nLimits: ads that come from the same servers as the video itself (YouTube, Twitch, Netflix and Disney+ ad tiers) can\'t be removed by any DNS blocker without breaking playback. Rewarded ads (\"watch an ad for coins\") will not give rewards while blocked. If Private DNS is set to a specific provider in Android settings, turn it to Automatic or Off. Turn on \"Always-on VPN\" for AdShield in system settings to keep it running.</string>
+
+    <string name="apps_title">Choose apps</string>
+    <string name="tag_game">Game</string>
+    <string name="tag_streaming">Streaming / video / music</string>
+    <string name="select_suggested">Select all games &amp; streaming</string>
+    <string name="select_none">Clear selection</string>
+    <string name="show_all_apps">Show all apps</string>
+    <string name="loading">Loading…</string>
+
+    <string name="log_title">Activity log</string>
+    <string name="log_empty">Nothing yet. Turn protection on and open a game.</string>
+    <string name="log_blocked">Blocked</string>
+    <string name="log_allowed">Allowed</string>
+    <string name="only_blocked">Only show blocked</string>
+    <string name="allow_domain">Always allow this domain</string>
+    <string name="block_domain">Always block this domain</string>
+    <string name="copy_domain">Copy</string>
+    <string name="rules_title">My rules</string>
+    <string name="rules_empty">You haven\'t added any rules. Use the activity log to allow or block a domain.</string>
+    <string name="rule_allowed">Allowed: %s</string>
+    <string name="rule_blocked">Blocked: %s</string>
+    <string name="add_block_rule">Block a domain…</string>
+    <string name="remove_rule">Remove this rule?</string>
+    <string name="remove">Remove</string>
+    <string name="cancel">Cancel</string>
+    <string name="add">Add</string>
+    <string name="domain_hint">e.g. ads.example.com</string>
+
+    <string name="notif_channel">Ad blocking</string>
+    <string name="notif_title">AdShield is blocking ads</string>
+    <string name="notif_text">Games and streaming apps are protected</string>
+    <string name="stop">Stop</string>
+</resources>
